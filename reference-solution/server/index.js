@@ -114,6 +114,31 @@ app.post('/api/habits/:id/check', (req, res) => {
   res.status(201).json({ habitId: habit.id, date, streak: n });
 });
 
+// ---------- covers (forgiveness, round 2) ----------
+
+app.post('/api/habits/:id/cover', (req, res) => {
+  const habit = findHabit(req.params.id);
+  if (!habit) return res.status(404).json({ error: 'habit not found' });
+
+  const body = req.body || {};
+  if (typeof body.date !== 'string') {
+    return res.status(400).json({ error: '`date` is required' });
+  }
+
+  const { checks, covers } = habitDates(habit.id);
+  const verdict = streak.evaluateCover(habit, body.date, checks, covers);
+  if (!verdict.ok) return res.status(verdict.status).json({ error: verdict.error });
+
+  db.prepare('INSERT INTO covers (habit_id, date, created_at) VALUES (?, ?, ?)').run(
+    habit.id,
+    body.date,
+    new Date().toISOString()
+  );
+  const { checks: c2, covers: v2 } = habitDates(habit.id);
+  const { streak: n } = streak.computeStreak(habit, c2, v2);
+  res.status(201).json({ habitId: habit.id, date: body.date, streak: n });
+});
+
 // ---------- streak ----------
 
 app.get('/api/habits/:id/streak', (req, res) => {

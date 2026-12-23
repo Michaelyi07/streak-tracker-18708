@@ -80,7 +80,7 @@ export default function App() {
           <button className="check-in" onClick={checkIn}>
             Check in
           </button>
-          <Heatmap days={detail.heatmap.days} tooltip="native" />
+          <Heatmap days={detail.heatmap.days} tooltip="rich" />
           <div className="legend">
             <span className="cell check" /> check
             <span className="cell covered" /> covered miss

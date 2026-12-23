@@ -94,6 +94,43 @@ function buildHeatmapDays(habit, checkDates, coveredDates) {
   return days;
 }
 
+// Forgiveness rule for covering a missed day (round 2): at most ONE covered
+// day per rolling 7-local-day window, i.e. any two covered days must be at
+// least 7 calendar days apart (|diff| >= 7).
+const COVER_WINDOW_DAYS = 7;
+
+// Evaluate a cover request for `candidate` (YYYY-MM-DD). Returns
+// {ok: true} or {ok: false, status: 400|409, error: "..."}.
+function evaluateCover(habit, candidate, checkDates, coveredDates) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(candidate)) {
+    return { ok: false, status: 400, error: 'invalid `date`, expected YYYY-MM-DD' };
+  }
+  const today = todayFor(habit);
+  if (dayDiff(today, candidate) > 0) {
+    return { ok: false, status: 400, error: 'cannot cover a future day' };
+  }
+  if (dayDiff(candidate, habit.start_date) > 0) {
+    return { ok: false, status: 400, error: 'date is before the habit start' };
+  }
+  if (checkDates.includes(candidate)) {
+    return { ok: false, status: 400, error: 'date already has a check' };
+  }
+  if (coveredDates.includes(candidate)) {
+    return { ok: false, status: 400, error: 'date is already covered' };
+  }
+  for (const c of coveredDates) {
+    const diff = dayDiff(c, candidate);
+    if (diff !== 0 && Math.abs(diff) < COVER_WINDOW_DAYS) {
+      return {
+        ok: false,
+        status: 409,
+        error: `forgiveness window: covered day ${c} is within ${COVER_WINDOW_DAYS} days of ${candidate}`,
+      };
+    }
+  }
+  return { ok: true };
+}
+
 module.exports = {
   utcDate,
   localDate,
@@ -104,4 +141,5 @@ module.exports = {
   todayFor,
   computeStreak,
   buildHeatmapDays,
+  evaluateCover,
 };
