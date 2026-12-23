@@ -73,9 +73,11 @@ app.post('/api/habits', (req, res) => {
     createdAtMs = ms;
   }
 
-  // Round 1/2: timezone is fixed to UTC; the field is part of the data
-  // model already (round 3 exposes it via the API).
-  const tz = 'UTC';
+  // Round 3: habits carry an IANA timezone (default UTC). All day
+  // boundaries are local calendar days in that timezone.
+  const tz = typeof body.tz === 'string' && body.tz ? body.tz : 'UTC';
+  if (!streak.isValidTz(tz)) return res.status(400).json({ error: 'invalid `tz` (expected an IANA timezone)' });
+
   const createdAtIso = new Date(createdAtMs).toISOString();
   const startDate = streak.localDate(createdAtMs, tz);
 
@@ -84,6 +86,23 @@ app.post('/api/habits', (req, res) => {
     .run(name, tz, createdAtIso, startDate);
   const habit = findHabit(info.lastInsertRowid);
   res.status(201).json(habitJson(habit));
+});
+
+// ---------- habit timezone (round 3) ----------
+
+app.patch('/api/habits/:id', (req, res) => {
+  const habit = findHabit(req.params.id);
+  if (!habit) return res.status(404).json({ error: 'habit not found' });
+
+  const body = req.body || {};
+  if (!('tz' in body) || typeof body.tz !== 'string' || !body.tz) {
+    return res.status(400).json({ error: '`tz` is required' });
+  }
+  if (!streak.isValidTz(body.tz)) {
+    return res.status(400).json({ error: 'invalid `tz` (expected an IANA timezone)' });
+  }
+  db.prepare('UPDATE habits SET tz = ? WHERE id = ?').run(body.tz, habit.id);
+  res.json(habitJson(findHabit(habit.id)));
 });
 
 // ---------- checks ----------

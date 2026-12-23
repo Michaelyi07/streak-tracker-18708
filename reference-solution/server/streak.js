@@ -2,22 +2,59 @@
 
 // Pure calendar + streak logic.
 //
-// Round 1 and round 2 operate on UTC calendar days: every habit lives in
-// UTC, a "day" is the UTC date of the check instant. Round 3 introduces
-// IANA timezones and local-calendar semantics (see task-brief.md).
+// Round 3: IANA-timezone-aware local-calendar semantics. All conversions
+// go through the IANA tz database via the Intl API -- never manual UTC
+// offsets. A "day" is a local calendar day in the habit's timezone; the
+// timezone a check was made in is frozen with the check (stored date), so
+// changing the habit timezone later does not rewrite history.
 
 const DAY_MS = 86400000;
 
-// YYYY-MM-DD (UTC calendar day) of an instant given in milliseconds.
-function utcDate(ms) {
-  return new Date(ms).toISOString().slice(0, 10);
+const dateFmt = (tz) =>
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: tz,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  });
+
+const wallFmt = (tz) =>
+  new Intl.DateTimeFormat('en-US', {
+    timeZone: tz,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  });
+
+// YYYY-MM-DD local calendar day of an instant (ms) in IANA timezone `tz`.
+function localDate(ms, tz) {
+  return dateFmt(tz).format(new Date(ms)); // en-CA gives YYYY-MM-DD
 }
 
-// Local calendar day of an instant. Round 1/2: habits are always UTC, so
-// this is simply the UTC date. (Round 3 replaces the body with Intl-based
-// IANA timezone conversion.)
-function localDate(ms, tz) {
-  return utcDate(ms);
+// Offset (ms) of timezone `tz` at instant `ms`: wall-clock-as-UTC minus instant.
+function offsetMs(tz, ms) {
+  const parts = wallFmt(tz).formatToParts(new Date(ms));
+  const get = (t) => Number(parts.find((p) => p.type === t).value);
+  const asUtc = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second'));
+  return asUtc - ms;
+}
+
+// Instant (ms) of a local wall time (dateStr + hour:minute) in `tz`.
+// Two-pass offset correction handles DST transitions.
+function instantFromLocal(tz, dateStr, hour, minute) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const naive = Date.UTC(y, m - 1, d, hour, minute);
+  let guess = naive - offsetMs(tz, naive);
+  guess = naive - offsetMs(tz, guess);
+  return guess;
+}
+
+function utcDate(ms) {
+  return new Date(ms).toISOString().slice(0, 10);
 }
 
 // Calendar-day difference b - a between two YYYY-MM-DD strings. Pure
@@ -28,35 +65,45 @@ function dayDiff(a, b) {
   return (Date.UTC(pb[0], pb[1] - 1, pb[2]) - Date.UTC(pa[0], pa[1] - 1, pa[2])) / DAY_MS;
 }
 
-// Shift a YYYY-MM-DD local calendar date by `delta` days in timezone `tz`.
-// Round 1/2: UTC-only arithmetic (all habits are UTC).
+// Shift a local calendar date by `delta` days in `tz`. Uses local noon as
+// the pivot: noon +/- 24h never lands on a DST transition hour (transitions
+// happen around 01:00-03:00 local), so the result is always exactly the
+// adjacent calendar day even across spring-forward gaps and fall-back
+// repeats.
 function shiftLocalDay(dateStr, tz, delta) {
-  const [y, m, d] = dateStr.split('-').map(Number);
-  const ms = Date.UTC(y, m - 1, d) + delta * DAY_MS;
-  return new Date(ms).toISOString().slice(0, 10);
+  const noon = instantFromLocal(tz, dateStr, 12, 0);
+  return localDate(noon + delta * DAY_MS, tz);
 }
 
-// Validate an IANA timezone identifier (e.g. "Asia/Shanghai"). Round 1/2
-// accept only "UTC"; round 3 accepts any IANA zone via the tz database.
+// Validate an IANA timezone identifier using the tz database (Intl API).
+// Manual UTC-offset style ids are not IANA zones and are rejected.
 function isValidTz(tz) {
-  return typeof tz === 'string' && tz === 'UTC';
+  if (typeof tz !== 'string' || !tz) return false;
+  if (/^(UTC|GMT)?[+-]\d/.test(tz)) return false;
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: tz });
+    return true;
+  } catch (_e) {
+    return false;
+  }
 }
 
-// The calendar date a check instant belongs to, frozen at check time.
-// Round 1/2: UTC calendar day of the instant.
+// The calendar date a check instant belongs to, in the habit's timezone at
+// check time (frozen into the stored date).
 function deriveCheckDate(atMs, habit) {
-  return utcDate(atMs);
+  return localDate(atMs, habit.tz);
 }
 
-// "Today" for a habit. Round 1/2: current UTC calendar day.
+// "Today" for a habit: current local calendar day in the habit's timezone.
 function todayFor(habit) {
-  return utcDate(Date.now());
+  return localDate(Date.now(), habit.tz);
 }
 
 // Current streak for a habit: the maximal run of consecutive local calendar
 // days that have a check or a covered miss, ending at the local calendar
 // date of the most recent activity, and not extending before the habit's
-// start date. checkDates/coveredDates are YYYY-MM-DD strings.
+// start date. checkDates/coveredDates are YYYY-MM-DD strings (frozen local
+// dates recorded at activity time).
 function computeStreak(habit, checkDates, coveredDates) {
   const active = new Set([...checkDates, ...coveredDates]);
   let latest = null;
@@ -75,8 +122,9 @@ function computeStreak(habit, checkDates, coveredDates) {
 }
 
 // Heatmap cells: one per local calendar day from the habit start date
-// through today, inclusive. Status: "check" | "covered" | "miss" | "open"
-// ("open" = today, not yet checked).
+// through today (today in the habit's current timezone), inclusive.
+// Status: "check" | "covered" | "miss" | "open" ("open" = today, not yet
+// checked). Cell count therefore equals days elapsed.
 function buildHeatmapDays(habit, checkDates, coveredDates) {
   const start = habit.start_date;
   const today = todayFor(habit);
