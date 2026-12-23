@@ -1,0 +1,22 @@
+{
+  "name": "streak-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Habit streak tracker with heatmap (Express + SQLite API, React 18 client)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "prestart": "npm run build",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "11.10.0",
+    "express": "4.21.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.3.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "vite": "5.4.11"
+  }
+}

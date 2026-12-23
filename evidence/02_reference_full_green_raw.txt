@@ -1,0 +1,89 @@
+== stage 1: round 1 cases ==
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-8.3.4, pluggy-1.7.0 -- <tmp>\delivery-venvs\18708\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <repo-root>\verifier
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 22 items / 12 deselected / 10 selected
+
+tests/test_round1.py::test_health_200_ok PASSED                          [ 10%]
+tests/test_round1.py::test_create_habit_201_payload PASSED               [ 20%]
+tests/test_round1.py::test_create_habit_rejects_missing_name_and_bad_createdat PASSED [ 30%]
+tests/test_round1.py::test_check_returns_local_date_and_streak_201 PASSED [ 40%]
+tests/test_round1.py::test_check_boundary_2359_and_0001_are_different_days PASSED [ 50%]
+tests/test_round1.py::test_streak_counts_consecutive_days PASSED         [ 60%]
+tests/test_round1.py::test_streak_broken_by_missed_day PASSED            [ 70%]
+tests/test_round1.py::test_streak_zero_and_statuses_for_habit_without_checks PASSED [ 80%]
+tests/test_round1.py::test_heatmap_cell_count_equals_days_elapsed PASSED [ 90%]
+tests/test_round1.py::test_list_habits_includes_seed_data PASSED         [100%]
+
+====================== 10 passed, 12 deselected in 0.98s ======================
+== stage 2: round 1 + round 2 cases (round 1 rerun after round 2) ==
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-8.3.4, pluggy-1.7.0 -- <tmp>\delivery-venvs\18708\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <repo-root>\verifier
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 22 items / 6 deselected / 16 selected
+
+tests/test_round1.py::test_health_200_ok PASSED                          [  6%]
+tests/test_round1.py::test_create_habit_201_payload PASSED               [ 12%]
+tests/test_round1.py::test_create_habit_rejects_missing_name_and_bad_createdat PASSED [ 18%]
+tests/test_round1.py::test_check_returns_local_date_and_streak_201 PASSED [ 25%]
+tests/test_round1.py::test_check_boundary_2359_and_0001_are_different_days PASSED [ 31%]
+tests/test_round1.py::test_streak_counts_consecutive_days PASSED         [ 37%]
+tests/test_round1.py::test_streak_broken_by_missed_day PASSED            [ 43%]
+tests/test_round1.py::test_streak_zero_and_statuses_for_habit_without_checks PASSED [ 50%]
+tests/test_round1.py::test_heatmap_cell_count_equals_days_elapsed PASSED [ 56%]
+tests/test_round1.py::test_list_habits_includes_seed_data PASSED         [ 62%]
+tests/test_round2.py::test_cover_missed_day_201 PASSED                   [ 68%]
+tests/test_round2.py::test_cover_day_counts_toward_streak PASSED         [ 75%]
+tests/test_round2.py::test_cover_within_7_day_window_conflict_409 PASSED [ 81%]
+tests/test_round2.py::test_cover_exactly_7_days_apart_allowed PASSED     [ 87%]
+tests/test_round2.py::test_cover_rejects_day_with_existing_check_400 PASSED [ 93%]
+tests/test_round2.py::test_cover_rejects_future_invalid_beforestart_and_unknown_habit PASSED [100%]
+
+====================== 16 passed, 6 deselected in 0.97s =======================
+== stage 3: full suite (all earlier-round cases rerun) ==
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-8.3.4, pluggy-1.7.0 -- <tmp>\delivery-venvs\18708\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <repo-root>\verifier
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 22 items
+
+tests/test_round1.py::test_health_200_ok PASSED                          [  4%]
+tests/test_round1.py::test_create_habit_201_payload PASSED               [  9%]
+tests/test_round1.py::test_create_habit_rejects_missing_name_and_bad_createdat PASSED [ 13%]
+tests/test_round1.py::test_check_returns_local_date_and_streak_201 PASSED [ 18%]
+tests/test_round1.py::test_check_boundary_2359_and_0001_are_different_days PASSED [ 22%]
+tests/test_round1.py::test_streak_counts_consecutive_days PASSED         [ 27%]
+tests/test_round1.py::test_streak_broken_by_missed_day PASSED            [ 31%]
+tests/test_round1.py::test_streak_zero_and_statuses_for_habit_without_checks PASSED [ 36%]
+tests/test_round1.py::test_heatmap_cell_count_equals_days_elapsed PASSED [ 40%]
+tests/test_round1.py::test_list_habits_includes_seed_data PASSED         [ 45%]
+tests/test_round2.py::test_cover_missed_day_201 PASSED                   [ 50%]
+tests/test_round2.py::test_cover_day_counts_toward_streak PASSED         [ 54%]
+tests/test_round2.py::test_cover_within_7_day_window_conflict_409 PASSED [ 59%]
+tests/test_round2.py::test_cover_exactly_7_days_apart_allowed PASSED     [ 63%]
+tests/test_round2.py::test_cover_rejects_day_with_existing_check_400 PASSED [ 68%]
+tests/test_round2.py::test_cover_rejects_future_invalid_beforestart_and_unknown_habit PASSED [ 72%]
+tests/test_round3.py::test_dst_spring_forward_gap_day_consecutive PASSED [ 77%]
+tests/test_round3.py::test_dst_day_is_single_calendar_cell_in_heatmap PASSED [ 81%]
+tests/test_round3.py::test_traveler_utc_plus14_to_utc_minus10_streak_preserved PASSED [ 86%]
+tests/test_round3.py::test_patch_tz_updates_and_validates PASSED         [ 90%]
+tests/test_round3.py::test_multiple_checks_same_day_count_once PASSED    [ 95%]
+tests/test_round3.py::test_heatmap_today_follows_habit_timezone PASSED   [100%]
+
+============================= 22 passed in 2.99s ==============================
+== stage exit codes: stage1=0 stage2=0 stage3=0 ==
+
+=== SUMMARY ===
+TIMESTAMP: 2026-12-23T10:36:25+08:00
+server: reference-solution on 127.0.0.1:3101
+command: BASE_URL=http://127.0.0.1:3101 PYTHON=<venv-python> bash run.sh (staged: round1 / round1+2 / full)
+run.sh exit code: 0
+result: stage1 10 passed, stage2 16 passed, stage3 22 passed

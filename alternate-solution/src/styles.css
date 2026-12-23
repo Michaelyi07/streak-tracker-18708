@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #0d1117;
+  color: #e6edf3;
+}
+.app { max-width: 1100px; margin: 0 auto; padding: 24px; }
+h1, h2 { font-weight: 600; }
+.habit-list { display: flex; gap: 8px; margin: 12px 0 20px; flex-wrap: wrap; }
+.habit {
+  background: #21262d; color: #e6edf3; border: 1px solid #30363d;
+  border-radius: 6px; padding: 6px 12px; cursor: pointer;
+}
+.habit.active { border-color: #2f81f7; background: #1f3a5f; }
+.streak { margin: 8px 0; font-size: 18px; }
+.streak strong { color: #3fb950; }
+.check-in {
+  background: #238636; color: #fff; border: none; border-radius: 6px;
+  padding: 8px 16px; font-size: 15px; cursor: pointer; margin-bottom: 16px;
+}
+.check-in:disabled { opacity: 0.6; cursor: default; }
+.error { color: #f85149; margin-bottom: 8px; }
+.heatmap {
+  display: flex; gap: 3px; overflow-x: auto; padding: 4px 0;
+}
+.heatmap-col { display: flex; flex-direction: column; gap: 3px; }
+.cell {
+  width: 12px; height: 12px; border-radius: 2px; position: relative;
+}
+.cell.empty { background: #161b22; }
+.cell.check { background: #3fb950; }
+.cell.covered { background: #58a6ff; }
+.cell.miss { background: #30363d; }
+.cell.open { background: #6e7681; }
+.cell-label {
+  display: none;
+  position: absolute; bottom: 16px; left: 0; z-index: 10;
+  background: #161b22; border: 1px solid #30363d; color: #e6edf3;
+  padding: 3px 8px; border-radius: 4px; white-space: nowrap;
+}
+.cell:hover .cell-label { display: block; }
+.legend { display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 13px; color: #8b949e; }
+.legend .cell { margin-left: 10px; }
