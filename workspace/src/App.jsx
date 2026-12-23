@@ -41,30 +41,19 @@ export default function App() {
   }, [selectedId]);
 
   async function checkIn() {
-    if (!selectedId || !detail) return;
-    const prevStreak = detail.streak.streak;
-    // Round 3: optimistic update -- increment the streak immediately,
-    // reconcile with the server response (rollback on failure).
-    setDetail({ ...detail, streak: { ...detail.streak, streak: prevStreak + 1 } });
-    try {
-      const res = await fetch(`/api/habits/${selectedId}/check`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ at: new Date().toISOString() }),
-      });
-      if (!res.ok) throw new Error('check-in failed');
-      const payload = await res.json(); // {habitId, date, streak}
-      setDetail((cur) =>
-        cur ? { ...cur, streak: { ...cur.streak, streak: payload.streak } } : cur
-      );
-      setError('');
-      await loadDetail(selectedId);
-    } catch (e) {
-      setDetail((cur) =>
-        cur ? { ...cur, streak: { ...cur.streak, streak: prevStreak } } : cur
-      );
-      setError(String(e.message || e));
+    if (!selectedId) return;
+    // Round 1: send the check, then re-render from the server response.
+    const res = await fetch(`/api/habits/${selectedId}/check`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ at: new Date().toISOString() }),
+    });
+    if (!res.ok) {
+      setError('check-in failed');
+      return;
     }
+    setError('');
+    await loadDetail(selectedId);
   }
 
   return (
@@ -91,7 +80,7 @@ export default function App() {
           <button className="check-in" onClick={checkIn}>
             Check in
           </button>
-          <Heatmap days={detail.heatmap.days} tooltip="rich" />
+          <Heatmap days={detail.heatmap.days} tooltip="native" />
           <div className="legend">
             <span className="cell check" /> check
             <span className="cell covered" /> covered miss

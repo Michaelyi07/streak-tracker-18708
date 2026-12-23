@@ -1,10 +1,10 @@
 # Verifier
 
 22 HTTP-level pytest cases (storage-agnostic) for the habit streak tracker
-task, tagged `round1` / `round2` / `round3`, **plus** 3 browser-level
+task, tagged `round1` / `round2` / `round3`, **plus** 4 browser-level
 Playwright interaction cases in `e2e/` (tag `ui`) that drive the real served
 React client and cover the round 2 tooltip and the round 3 optimistic
-streak update end to end:
+streak update (including its rollback path) end to end:
 
 - round 1 (10): health, habit creation payloads/validation, check → local
   date + streak, 23:59 vs 00:01 day boundary, consecutive-day streak,
@@ -60,6 +60,10 @@ BASE_URL=http://[::1]:3000 python -m pytest e2e -v
   53x7 layout (week columns, 7 cells each).
 - `test_tooltip_visible_on_cell_hover` — a checked cell shows its rich
   tooltip (`YYYY-MM-DD: check`) on hover, hidden otherwise (round 2).
-- `test_optimistic_streak_increment_on_check_in` — clicking Check in
-  increments the streak counter immediately (optimistic update, round 3)
-  and the value survives a reload; the today cell flips to `check`.
+- `test_optimistic_streak_increment_on_check_in` — with 3s of CDP-emulated
+  network latency, the streak counter increments BEFORE the delayed server
+  response lands (an optimistic update; a response-driven implementation
+  cannot pass this), the value survives a reload, and the today cell flips
+  to `check` (round 3).
+- `test_failed_check_in_rolls_back_streak` — when the server rejects the
+  check-in (500), the optimistic increment is rolled back (round 3).

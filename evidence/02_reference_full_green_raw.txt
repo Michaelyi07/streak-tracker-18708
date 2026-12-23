@@ -19,7 +19,7 @@ tests/test_round1.py::test_streak_zero_and_statuses_for_habit_without_checks PAS
 tests/test_round1.py::test_heatmap_cell_count_equals_days_elapsed PASSED [ 90%]
 tests/test_round1.py::test_list_habits_includes_seed_data PASSED         [100%]
 
-====================== 10 passed, 12 deselected in 0.79s ======================
+====================== 10 passed, 12 deselected in 1.16s ======================
 == stage 2: round 1 + round 2 cases (round 1 rerun after round 2) ==
 ============================= test session starts =============================
 platform win32 -- Python 3.13.14, pytest-8.3.4, pluggy-1.7.0 -- <tmp>\delivery-venvs\18708\Scripts\python.exe
@@ -47,7 +47,7 @@ tests/test_round2.py::test_cover_exactly_7_days_apart_allowed PASSED     [ 87%]
 tests/test_round2.py::test_cover_rejects_day_with_existing_check_400 PASSED [ 93%]
 tests/test_round2.py::test_cover_rejects_future_invalid_beforestart_and_unknown_habit PASSED [100%]
 
-====================== 16 passed, 6 deselected in 0.98s =======================
+====================== 16 passed, 6 deselected in 2.19s =======================
 == stage 3: full suite (all earlier-round cases rerun) ==
 ============================= test session starts =============================
 platform win32 -- Python 3.13.14, pytest-8.3.4, pluggy-1.7.0 -- <tmp>\delivery-venvs\18708\Scripts\python.exe
@@ -81,7 +81,7 @@ tests/test_round3.py::test_patch_tz_updates_and_validates PASSED         [ 90%]
 tests/test_round3.py::test_multiple_checks_same_day_count_once PASSED    [ 95%]
 tests/test_round3.py::test_heatmap_today_follows_habit_timezone PASSED   [100%]
 
-============================= 22 passed in 1.40s ==============================
+============================= 22 passed in 2.47s ==============================
 == stage 4: browser-level interaction cases (Playwright) ==
 ============================= test session starts =============================
 platform win32 -- Python 3.13.14, pytest-8.3.4, pluggy-1.7.0 -- <tmp>\delivery-venvs\18708\Scripts\python.exe
@@ -89,19 +89,20 @@ cachedir: .pytest_cache
 rootdir: <repo-root>\verifier
 configfile: pytest.ini
 plugins: playwright-0.10.0
-collecting ... collected 3 items
+collecting ... collected 4 items
 
-e2e/test_ui_playwright.py::test_heatmap_renders_53_columns_of_7_cells[chromium] PASSED [ 33%]
-e2e/test_ui_playwright.py::test_tooltip_visible_on_cell_hover[chromium] PASSED [ 66%]
-e2e/test_ui_playwright.py::test_optimistic_streak_increment_on_check_in[chromium] PASSED [100%]
+e2e/test_ui_playwright.py::test_heatmap_renders_53_columns_of_7_cells[chromium] PASSED [ 25%]
+e2e/test_ui_playwright.py::test_tooltip_visible_on_cell_hover[chromium] PASSED [ 50%]
+e2e/test_ui_playwright.py::test_optimistic_streak_increment_on_check_in[chromium] PASSED [ 75%]
+e2e/test_ui_playwright.py::test_failed_check_in_rolls_back_streak[chromium] PASSED [100%]
 
-============================= 3 passed in 15.06s ==============================
+============================== 4 passed in 7.70s ==============================
 == stage exit codes: stage1=0 stage2=0 stage3=0 stage4(playwright)=0 ==
 
 
 === SUMMARY ===
-TIMESTAMP: 2026-12-23T17:25:00+08:00
-server: reference-solution (loopback interface, port 3000, fresh DB, final shipped code)
+TIMESTAMP: 2026-12-23T18:45:00+08:00
+server: reference-solution (loopback interface, port 3000, final shipped code)
 command: BASE_URL=<loopback>:3000 PYTHON=<tmp>/delivery-venvs/18708/Scripts/python.exe bash run.sh (staged: round1 / round1+2 / full / e2e)
 pytest exit code: 0 (stage1=0 stage2=0 stage3=0 stage4=0)
-result: 22 passed (HTTP suite) + 3 passed (Playwright e2e)
+result: 22 passed (HTTP suite) + 4 passed (Playwright e2e incl. latency-gated optimistic + rollback)

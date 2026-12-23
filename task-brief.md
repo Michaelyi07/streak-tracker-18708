@@ -134,8 +134,8 @@ BASE_URL=http://[::1]:3000 ./run.sh     # or run.ps1
 ```
 
 22 pytest cases; correctness assertions check concrete payloads and status
-codes; `run.sh` runs three stages (round1 → round1+2 → full suite) so
-earlier-round cases are rerun after later rounds (regression). A correct
-implementation passes all 22 cases in the final stage; the two provided
-mutants (UTC-day streak, unlimited forgiveness) each fail their named
-cases.
+codes; `run.sh` runs four stages (round1 → round1+2 → full suite → browser
+interaction cases via Playwright) so earlier-round cases are rerun after
+later rounds (regression). A correct implementation passes all 22 cases in
+the final stage; the two provided mutants (UTC-day streak, unlimited
+forgiveness) each fail their named cases.

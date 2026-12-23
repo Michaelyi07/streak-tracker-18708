@@ -1,7 +1,7 @@
 # Bundle: Habit Streak Tracker (React + Node, feature development, hard)
 
 A complete task package: task brief, hollowed-out workspace, reference
-solution (3 tagged rounds), a 22-case pytest verifier plus 3 Playwright
+solution (3 tagged rounds), a 22-case pytest verifier plus 4 Playwright
 browser-level interaction cases, two defective mutants, an alternate
 correct solution, sources/licensing, and raw run evidence. Theme: a habit
 streak tracker with heatmap (the only topic in this bundle).
@@ -28,7 +28,8 @@ cd workspace          # or reference-solution / alternate-solution
 npm install && npm start
 ```
 
-Serves API + built React client together on the loopback interface, port 3000 (`http://[::1]:3000`);
+Serves API + built React client together on port 3000 (bound to all
+interfaces; the loopback URL `http://[::1]:3000` works for local use);
 `GET /health` -> `200 {"status":"ok"}`. The SQLite database is created and
 seeded idempotently at `data/app.db` on first start.
 
@@ -40,7 +41,7 @@ seeded idempotently at `data/app.db` on first start.
    `cd verifier && BASE_URL=... ./run.sh`
    (stage 4 needs a one-time `playwright install chromium`)
 3. Expected results (all reproduced in `evidence/`):
-   - `reference-solution`: full suite green, 22/22 passed; e2e 3/3 passed
+   - `reference-solution`: full suite green, 22/22 passed; e2e 4/4 passed
    - `alternate-solution`: full suite green, 22/22 passed
    - `mutants/mutant-utc-streak`: fails the traveler + DST cases
    - `mutants/mutant-double-forgive`: fails the forgiveness-window case

@@ -26,4 +26,4 @@ $PY -m pytest e2e -v
 rc4=$?
 
 echo "== stage exit codes: stage1=$rc1 stage2=$rc2 stage3=$rc3 stage4(playwright)=$rc4 =="
-exit $(( rc3 + rc4 ))
+exit $(( rc1 + rc2 + rc3 + rc4 ))

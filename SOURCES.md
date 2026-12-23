@@ -31,6 +31,8 @@
 | pytest | 8.3.4 | MIT | https://spdx.org/licenses/MIT.html ; https://github.com/pytest-dev/pytest/blob/main/LICENSE |
 | requests | 2.32.3 | Apache-2.0 | https://spdx.org/licenses/Apache-2.0.html ; https://github.com/psf/requests/blob/main/LICENSE |
 | tzdata (Python) | 2024.2 | Apache-2.0 | https://spdx.org/licenses/Apache-2.0.html ; https://github.com/python/tzdata/blob/main/LICENSE |
+| pytest-playwright | 0.10.0 | Apache-2.0 | https://spdx.org/licenses/Apache-2.0.html ; https://github.com/microsoft/playwright-pytest/blob/main/LICENSE |
+| playwright (Python) | 1.66.1 | Apache-2.0 | https://spdx.org/licenses/Apache-2.0.html ; https://github.com/microsoft/playwright-python/blob/main/LICENSE |
 
 时区数据本身来自 IANA Time Zone Database（公有领域）：https://www.iana.org/time-zones ，经各运行时内置 tz 数据库（Node ICU / Python zoneinfo+tzdata）使用。
 

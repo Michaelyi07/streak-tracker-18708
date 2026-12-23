@@ -87,14 +87,43 @@ def test_optimistic_streak_increment_on_check_in(page):
     _select(page, habit)
     streak = page.locator("[data-testid=streak-count]")
     expect(streak).to_contain_text("0")
+    # Add 2s of network latency via CDP: an optimistic implementation must
+    # raise the counter BEFORE the 3s-latency response lands; a purely response-driven
+    # implementation cannot (its update waits for the delayed response).
+    cdp = page.context.new_cdp_session(page)
+    cdp.send("Network.enable")
+    slow = {"offline": False, "latency": 3000,
+            "downloadThroughput": -1, "uploadThroughput": -1}
+    fast = {"offline": False, "latency": 0,
+            "downloadThroughput": -1, "uploadThroughput": -1}
+    cdp.send("Network.emulateNetworkConditions", slow)
     page.locator("button.check-in").click()
-    # optimistic increment: the counter reaches 1 without a manual reload
-    expect(streak).to_contain_text("1", timeout=3000)
-    # the value survives a reload (server reconcile) -- re-select the habit,
-    # since the app defaults to the first habit after a fresh load
+    expect(streak).to_contain_text("1", timeout=1500)  # response still in flight
+    cdp.send("Network.emulateNetworkConditions", fast)
+    # the server response reconciles to the same value
+    expect(streak).to_contain_text("1", timeout=5000)
+    cdp.send("Network.disable")
+    # the value survives a reload (re-select: app defaults to first habit)
     _select(page, habit)
     expect(streak).to_contain_text("1")
     # today's heatmap cell flipped to checked status
     today = _today()
     cell = page.locator(f"[data-testid=heatmap] .cell[data-date='{today}']")
     expect(cell).to_have_attribute("data-status", "check")
+
+
+def test_failed_check_in_rolls_back_streak(page):
+    habit = _create_habit(f"UI Rollback Habit {_run_tag()}")
+    _select(page, habit)
+    streak = page.locator("[data-testid=streak-count]")
+    expect(streak).to_contain_text("0")
+    # The optimistic increment must be rolled back when the server rejects.
+    page.route(
+        "**/api/habits/*/check",
+        lambda route: route.fulfill(
+            status=500, content_type="application/json", body='{"error":"boom"}'
+        ),
+    )
+    page.locator("button.check-in").click()
+    expect(streak).to_contain_text("0", timeout=3000)
+    page.unroute("**/api/habits/*/check")
