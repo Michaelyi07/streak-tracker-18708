@@ -1,6 +1,7 @@
 'use strict';
 
 const path = require('path');
+const fs = require('fs');
 const express = require('express');
 const { db, seed } = require('./db');
 const streak = require('./streak');
@@ -183,6 +184,14 @@ app.get('/api/habits/:id/heatmap', (req, res) => {
     days,
   });
 });
+
+// ---------- static client ----------
+
+const DIST = path.join(__dirname, '..', 'dist');
+if (fs.existsSync(path.join(DIST, 'index.html'))) {
+  app.use(express.static(DIST));
+  app.get('*', (_req, res) => res.sendFile(path.join(DIST, 'index.html')));
+}
 
 // ---------- fallbacks ----------
 
