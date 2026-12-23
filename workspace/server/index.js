@@ -221,5 +221,5 @@ app.use((err, _req, res, _next) => {
 
 app.listen(PORT, () => {
   // eslint-disable-next-line no-console
-  console.log(`streak-tracker API listening on http://127.0.0.1:${PORT}`);
+  console.log(`streak-tracker API listening on port ${PORT} (all interfaces)`);
 });

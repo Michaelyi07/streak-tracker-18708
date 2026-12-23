@@ -31,27 +31,15 @@ tests/test_round3.py::test_multiple_checks_same_day_count_once PASSED    [ 95%]
 tests/test_round3.py::test_heatmap_today_follows_habit_timezone PASSED   [100%]
 
 ================================== FAILURES ===================================
-_________________ test_cover_within_7_day_window_conflict_409 _________________
-
-    def test_cover_within_7_day_window_conflict_409():
-        habit = create_utc_habit(days_ago_start=12)
-        first = utc_midday(8).strftime("%Y-%m-%d")
-        second = utc_midday(5).strftime("%Y-%m-%d")  # 3 days later: same window
-        assert cover(habit["id"], first).status_code == 201
-        r = cover(habit["id"], second)
->       assert r.status_code == 409
-E       assert 201 == 409
-E        +  where 201 = <Response [201]>.status_code
-
-tests\test_round2.py:56: AssertionError
+<repo-root>\verifier\tests\test_round2.py:56: assert 201 == 409
 =========================== short test summary info ===========================
 FAILED tests/test_round2.py::test_cover_within_7_day_window_conflict_409 - as...
-======================== 1 failed, 21 passed in 3.73s =========================
+======================== 1 failed, 21 passed in 1.80s =========================
 
 
 === SUMMARY ===
-TIMESTAMP: 2026-12-23T17:10:00+08:00
-server: mutant-double-forgive (loopback interface, port 3103, npm install --omit=dev exit=0)
-command: BASE_URL=<loopback>:3103 python -m pytest -v
+TIMESTAMP: 2026-12-23T17:44:00+08:00
+server: mutant-double-forgive (loopback interface, port 3103, final shipped code, npm install exit=0)
+command: BASE_URL=<loopback>:3103 python -m pytest -v --tb=line
 pytest exit code: 1
 result: 1 failed, 21 passed (test_cover_within_7_day_window_conflict_409, as promised)

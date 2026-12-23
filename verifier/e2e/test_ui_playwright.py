@@ -5,7 +5,7 @@ served client (the built React bundle) and cover the client-side behaviors
 promised by round 2 (heatmap tooltip) and round 3 (optimistic streak update).
 
 Server under test must already be running (BASE_URL, default
-http://127.0.0.1:3000). Requires `playwright install chromium` once.
+http://[::1]:3000). Requires `playwright install chromium` once.
 """
 
 import os
@@ -15,7 +15,7 @@ import pytest
 import requests
 from playwright.sync_api import expect
 
-BASE_URL = os.environ.get("BASE_URL", "http://127.0.0.1:3000")
+BASE_URL = os.environ.get("BASE_URL", "http://[::1]:3000")
 
 pytestmark = pytest.mark.ui
 

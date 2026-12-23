@@ -6,8 +6,8 @@ module.exports = {
   build: { outDir: 'dist' },
   server: {
     proxy: {
-      '/api': 'http://127.0.0.1:3000',
-      '/health': 'http://127.0.0.1:3000',
+      '/api': 'http://[::1]:3000',
+      '/health': 'http://[::1]:3000',
     },
   },
 };

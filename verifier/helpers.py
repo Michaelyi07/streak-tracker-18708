@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-BASE_URL = os.environ.get("BASE_URL", "http://127.0.0.1:3000")
+BASE_URL = os.environ.get("BASE_URL", "http://[::1]:3000")
 TIMEOUT = 15
 
 _counter = [0]
