@@ -4,6 +4,7 @@ cachedir: .pytest_cache
 rootdir: <repo-root>\verifier
 configfile: pytest.ini
 testpaths: tests
+plugins: playwright-0.10.0
 collecting ... collected 22 items
 
 tests/test_round1.py::test_health_200_ok PASSED                          [  4%]
@@ -80,13 +81,13 @@ E         ?          ^
 tests\test_round3.py:66: AssertionError
 __________________ test_heatmap_today_follows_habit_timezone __________________
 
-self = <urllib3.connectionpool.HTTPConnectionPool object at 0x0000025C17EFE7B0>
-conn = <HTTPConnection(host='127.0.0.1', port=3102) at 0x25c17fdc7c0>
-method = 'GET', url = '/api/habits/21/heatmap', body = None
+self = <urllib3.connectionpool.HTTPConnectionPool object at 0x00000285907960B0>
+conn = <HTTPConnection(host='::1', port=3102) at 0x28590704160>, method = 'GET'
+url = '/api/habits/60/heatmap', body = None
 headers = {'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'}
 retries = Retry(total=0, connect=None, read=False, redirect=None, status=None)
 timeout = Timeout(connect=15, read=15, total=None), chunked = False
-response_conn = <HTTPConnection(host='127.0.0.1', port=3102) at 0x25c17fdc7c0>
+response_conn = <HTTPConnection(host='::1', port=3102) at 0x28590704160>
 preload_content = False, decode_content = False, enforce_content_length = True
 
     def _make_request(
@@ -248,20 +249,20 @@ preload_content = False, decode_content = False, enforce_content_length = True
         try:
 >           response = conn.getresponse()
 
-<tmp>\delivery-venvs\18708\Lib\site-packages\urllib3\connectionpool.py:540: 
+D:\tmp\delivery-venvs\18708\Lib\site-packages\urllib3\connectionpool.py:540: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-<tmp>\delivery-venvs\18708\Lib\site-packages\urllib3\connection.py:664: in getresponse
+D:\tmp\delivery-venvs\18708\Lib\site-packages\urllib3\connection.py:664: in getresponse
     httplib_response = super().getresponse()
-<home>\.workbuddy\binaries\python\versions\3.13.12\Lib\http\client.py:1459: in getresponse
+C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\Lib\http\client.py:1459: in getresponse
     response.begin()
-<home>\.workbuddy\binaries\python\versions\3.13.12\Lib\http\client.py:336: in begin
+C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\Lib\http\client.py:336: in begin
     version, status, reason = self._read_status()
-<home>\.workbuddy\binaries\python\versions\3.13.12\Lib\http\client.py:297: in _read_status
+C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\Lib\http\client.py:297: in _read_status
     line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <socket.SocketIO object at 0x0000025C17E5C520>
-b = <memory at 0x0000025C17F0C580>
+self = <socket.SocketIO object at 0x00000285902FBCD0>
+b = <memory at 0x0000028590754400>
 
     def readinto(self, b):
         """Read up to len(b) bytes into the writable buffer *b* and return
@@ -279,11 +280,11 @@ b = <memory at 0x0000025C17F0C580>
 >           return self._sock.recv_into(b)
 E           TimeoutError: timed out
 
-<home>\.workbuddy\binaries\python\versions\3.13.12\Lib\socket.py:723: TimeoutError
+C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\Lib\socket.py:723: TimeoutError
 
 The above exception was the direct cause of the following exception:
 
-self = <requests.adapters.HTTPAdapter object at 0x0000025C17C6E5D0>
+self = <requests.adapters.HTTPAdapter object at 0x00000285907EB750>
 request = <PreparedRequest [GET]>, stream = False
 timeout = Timeout(connect=15, read=15, total=None), verify = True, cert = None
 proxies = OrderedDict({'no': 'ilinkai.weixin.qq.com,novac2c.cdn.weixin.qq.com,.weixin.qq.com'})
@@ -356,22 +357,22 @@ proxies = OrderedDict({'no': 'ilinkai.weixin.qq.com,novac2c.cdn.weixin.qq.com,.w
                 chunked=chunked,
             )
 
-<tmp>\delivery-venvs\18708\Lib\site-packages\requests\adapters.py:667: 
+D:\tmp\delivery-venvs\18708\Lib\site-packages\requests\adapters.py:667: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-<tmp>\delivery-venvs\18708\Lib\site-packages\urllib3\connectionpool.py:837: in urlopen
+D:\tmp\delivery-venvs\18708\Lib\site-packages\urllib3\connectionpool.py:837: in urlopen
     retries = retries.increment(
-<tmp>\delivery-venvs\18708\Lib\site-packages\urllib3\util\retry.py:519: in increment
+D:\tmp\delivery-venvs\18708\Lib\site-packages\urllib3\util\retry.py:519: in increment
     raise reraise(type(error), error, _stacktrace)
-<tmp>\delivery-venvs\18708\Lib\site-packages\urllib3\util\util.py:39: in reraise
+D:\tmp\delivery-venvs\18708\Lib\site-packages\urllib3\util\util.py:39: in reraise
     raise value
-<tmp>\delivery-venvs\18708\Lib\site-packages\urllib3\connectionpool.py:783: in urlopen
+D:\tmp\delivery-venvs\18708\Lib\site-packages\urllib3\connectionpool.py:783: in urlopen
     response = self._make_request(
-<tmp>\delivery-venvs\18708\Lib\site-packages\urllib3\connectionpool.py:542: in _make_request
+D:\tmp\delivery-venvs\18708\Lib\site-packages\urllib3\connectionpool.py:542: in _make_request
     self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <urllib3.connectionpool.HTTPConnectionPool object at 0x0000025C17EFE7B0>
-err = TimeoutError('timed out'), url = '/api/habits/21/heatmap'
+self = <urllib3.connectionpool.HTTPConnectionPool object at 0x00000285907960B0>
+err = TimeoutError('timed out'), url = '/api/habits/60/heatmap'
 timeout_value = 15
 
     def _raise_timeout(
@@ -386,9 +387,9 @@ timeout_value = 15
 >           raise ReadTimeoutError(
                 self, url, f"Read timed out. (read timeout={timeout_value})"
             ) from err
-E           urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=3102): Read timed out. (read timeout=15)
+E           urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='::1', port=3102): Read timed out. (read timeout=15)
 
-<tmp>\delivery-venvs\18708\Lib\site-packages\urllib3\connectionpool.py:373: ReadTimeoutError
+D:\tmp\delivery-venvs\18708\Lib\site-packages\urllib3\connectionpool.py:373: ReadTimeoutError
 
 During handling of the above exception, another exception occurred:
 
@@ -410,15 +411,15 @@ tests\test_round3.py:123:
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 helpers.py:25: in api
     return requests.request(method, BASE_URL + path, timeout=TIMEOUT, **kwargs)
-<tmp>\delivery-venvs\18708\Lib\site-packages\requests\api.py:59: in request
+D:\tmp\delivery-venvs\18708\Lib\site-packages\requests\api.py:59: in request
     return session.request(method=method, url=url, **kwargs)
-<tmp>\delivery-venvs\18708\Lib\site-packages\requests\sessions.py:589: in request
+D:\tmp\delivery-venvs\18708\Lib\site-packages\requests\sessions.py:589: in request
     resp = self.send(prep, **send_kwargs)
-<tmp>\delivery-venvs\18708\Lib\site-packages\requests\sessions.py:703: in send
+D:\tmp\delivery-venvs\18708\Lib\site-packages\requests\sessions.py:703: in send
     r = adapter.send(request, **kwargs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <requests.adapters.HTTPAdapter object at 0x0000025C17C6E5D0>
+self = <requests.adapters.HTTPAdapter object at 0x00000285907EB750>
 request = <PreparedRequest [GET]>, stream = False
 timeout = Timeout(connect=15, read=15, total=None), verify = True, cert = None
 proxies = OrderedDict({'no': 'ilinkai.weixin.qq.com,novac2c.cdn.weixin.qq.com,.weixin.qq.com'})
@@ -524,19 +525,20 @@ proxies = OrderedDict({'no': 'ilinkai.weixin.qq.com,novac2c.cdn.weixin.qq.com,.w
                 raise SSLError(e, request=request)
             elif isinstance(e, ReadTimeoutError):
 >               raise ReadTimeout(e, request=request)
-E               requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=3102): Read timed out. (read timeout=15)
+E               requests.exceptions.ReadTimeout: HTTPConnectionPool(host='::1', port=3102): Read timed out. (read timeout=15)
 
-<tmp>\delivery-venvs\18708\Lib\site-packages\requests\adapters.py:713: ReadTimeout
+D:\tmp\delivery-venvs\18708\Lib\site-packages\requests\adapters.py:713: ReadTimeout
 =========================== short test summary info ===========================
 FAILED tests/test_round3.py::test_dst_spring_forward_gap_day_consecutive - As...
 FAILED tests/test_round3.py::test_dst_day_is_single_calendar_cell_in_heatmap
 FAILED tests/test_round3.py::test_traveler_utc_plus14_to_utc_minus10_streak_preserved
 FAILED tests/test_round3.py::test_heatmap_today_follows_habit_timezone - requ...
-======================== 4 failed, 18 passed in 18.64s ========================
+======================== 4 failed, 18 passed in 18.19s ========================
+
 
 === SUMMARY ===
-TIMESTAMP: 2026-12-23T10:36:23+08:00
-server: mutant-utc-streak on 127.0.0.1:3102 (npm install --omit=dev exit=0)
-command: BASE_URL=http://127.0.0.1:3102 python -m pytest -v
+TIMESTAMP: 2026-12-23T17:07:30+08:00
+server: mutant-utc-streak (loopback interface, port 3102, npm install --omit=dev exit=0)
+command: BASE_URL=<loopback>:3102 python -m pytest -v
 pytest exit code: 1
-result: 4 failed, 18 passed
+result: 4 failed, 18 passed (traveler + 3 DST/timezone cases, as promised)

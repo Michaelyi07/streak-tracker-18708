@@ -4,6 +4,7 @@ cachedir: .pytest_cache
 rootdir: <repo-root>\verifier
 configfile: pytest.ini
 testpaths: tests
+plugins: playwright-0.10.0
 collecting ... collected 22 items
 
 tests/test_round1.py::test_health_200_ok PASSED                          [  4%]
@@ -29,11 +30,12 @@ tests/test_round3.py::test_patch_tz_updates_and_validates PASSED         [ 90%]
 tests/test_round3.py::test_multiple_checks_same_day_count_once PASSED    [ 95%]
 tests/test_round3.py::test_heatmap_today_follows_habit_timezone PASSED   [100%]
 
-============================= 22 passed in 2.13s ==============================
+============================= 22 passed in 2.40s ==============================
+
 
 === SUMMARY ===
-TIMESTAMP: 2026-12-23T10:36:24+08:00
-server: alternate-solution on 127.0.0.1:3104 (stores local dates, npm install exit=0)
-command: BASE_URL=http://127.0.0.1:3104 python -m pytest -v
+TIMESTAMP: 2026-12-23T17:12:10+08:00
+server: alternate-solution (loopback interface, port 3104, stores local dates, npm install exit=0)
+command: BASE_URL=<loopback>:3104 python -m pytest -v
 pytest exit code: 0
 result: 22 passed

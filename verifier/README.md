@@ -1,7 +1,10 @@
 # Verifier
 
-22 pytest cases (HTTP-level, storage-agnostic) for the habit streak tracker
-task, tagged `round1` / `round2` / `round3`:
+22 HTTP-level pytest cases (storage-agnostic) for the habit streak tracker
+task, tagged `round1` / `round2` / `round3`, **plus** 3 browser-level
+Playwright interaction cases in `e2e/` (tag `ui`) that drive the real served
+React client and cover the round 2 tooltip and the round 3 optimistic
+streak update end to end:
 
 - round 1 (10): health, habit creation payloads/validation, check → local
   date + streak, 23:59 vs 00:01 day boundary, consecutive-day streak,
@@ -34,11 +37,29 @@ Start the server under test (workspace / reference / alternate / mutant),
 then:
 
 ```bash
-BASE_URL=http://127.0.0.1:3000 ./run.sh     # or run.ps1 on Windows
+BASE_URL=http://[::1]:3000 ./run.sh     # or run.ps1 on Windows
 ```
 
 The runner executes three stages — round1, round1+2, full suite — so
-earlier-round cases are rerun after later rounds exist (regression). Exit
-code is the final (full-suite) pytest exit code.
+earlier-round cases are rerun after later rounds exist (regression), then a
+fourth stage runs the Playwright interaction cases (`e2e/`). Exit code is
+the sum of the full-suite and e2e pytest exit codes.
 
 To run a single stage: `BASE_URL=... python -m pytest -m round1 -v`.
+To run only the browser cases: `BASE_URL=... python -m pytest e2e -v`.
+
+## Browser cases (e2e/, optional stage)
+
+```bash
+pip install -r requirements.txt          # includes pytest-playwright + playwright
+playwright install chromium              # one-time browser download
+BASE_URL=http://[::1]:3000 python -m pytest e2e -v
+```
+
+- `test_heatmap_renders_53_columns_of_7_cells` — the grid renders the full
+  53x7 layout (week columns, 7 cells each).
+- `test_tooltip_visible_on_cell_hover` — a checked cell shows its rich
+  tooltip (`YYYY-MM-DD: check`) on hover, hidden otherwise (round 2).
+- `test_optimistic_streak_increment_on_check_in` — clicking Check in
+  increments the streak counter immediately (optimistic update, round 3)
+  and the value survives a reload; the today cell flips to `check`.

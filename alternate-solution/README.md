@@ -9,7 +9,7 @@ npm install && npm start
 ```
 
 `npm start` builds the React client (Vite) and starts the Express server on
-`http://127.0.0.1:3000`, serving the API and the built client together.
+`http://[::1]:3000`, serving the API and the built client together.
 Health check: `GET /health` -> `{"status":"ok"}`. SQLite database is created
 and seeded (idempotently) at `data/app.db` on first start.
 

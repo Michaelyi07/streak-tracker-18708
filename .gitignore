@@ -1,0 +1,16 @@
+node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/
+dist/
+*.log
+*.db
+*.db-shm
+*.db-wal
+delivery_brief.md
+solution_text.txt
+precheck_result*
+precheck_bak*
+waiter_result*
+_gate_evidence/

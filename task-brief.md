@@ -33,7 +33,7 @@ npm install && npm start
 ```
 
 `npm start` builds the React client and starts the Express server on
-`http://127.0.0.1:3000`, serving the API and the built client together.
+`http://[::1]:3000`, serving the API and the built client together.
 `GET /health` -> `200 {"status":"ok"}`. The SQLite database (`data/app.db`)
 is created and seeded idempotently on first start.
 
@@ -130,7 +130,7 @@ Verifier: `round3` cases (6), including the DST spring-forward case
 
 ```bash
 cd verifier
-BASE_URL=http://127.0.0.1:3000 ./run.sh     # or run.ps1
+BASE_URL=http://[::1]:3000 ./run.sh     # or run.ps1
 ```
 
 22 pytest cases; correctness assertions check concrete payloads and status

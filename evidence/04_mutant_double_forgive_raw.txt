@@ -4,6 +4,7 @@ cachedir: .pytest_cache
 rootdir: <repo-root>\verifier
 configfile: pytest.ini
 testpaths: tests
+plugins: playwright-0.10.0
 collecting ... collected 22 items
 
 tests/test_round1.py::test_health_200_ok PASSED                          [  4%]
@@ -45,11 +46,12 @@ E        +  where 201 = <Response [201]>.status_code
 tests\test_round2.py:56: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_round2.py::test_cover_within_7_day_window_conflict_409 - as...
-======================== 1 failed, 21 passed in 4.00s =========================
+======================== 1 failed, 21 passed in 3.73s =========================
+
 
 === SUMMARY ===
-TIMESTAMP: 2026-12-23T10:36:24+08:00
-server: mutant-double-forgive on 127.0.0.1:3103 (npm install --omit=dev exit=0)
-command: BASE_URL=http://127.0.0.1:3103 python -m pytest -v
+TIMESTAMP: 2026-12-23T17:10:00+08:00
+server: mutant-double-forgive (loopback interface, port 3103, npm install --omit=dev exit=0)
+command: BASE_URL=<loopback>:3103 python -m pytest -v
 pytest exit code: 1
 result: 1 failed, 21 passed (test_cover_within_7_day_window_conflict_409, as promised)

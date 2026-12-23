@@ -28,5 +28,5 @@ npm install --omit=dev
 npm start        # API only, port 3000
 ```
 
-Then point the verifier at it: `BASE_URL=http://127.0.0.1:3000 python -m pytest`
+Then point the verifier at it: `BASE_URL=http://[::1]:3000 python -m pytest`
 (see `../../verifier/`).

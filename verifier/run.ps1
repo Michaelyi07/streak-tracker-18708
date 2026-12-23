@@ -19,5 +19,9 @@ Write-Host "== stage 3: full suite (all earlier-round cases rerun) =="
 & $py -m pytest -v
 $rc3 = $LASTEXITCODE
 
-Write-Host "== stage exit codes: stage1=$rc1 stage2=$rc2 stage3=$rc3 =="
-exit $rc3
+Write-Host "== stage 4: browser-level interaction cases (Playwright) =="
+& $py -m pytest e2e -v
+$rc4 = $LASTEXITCODE
+
+Write-Host "== stage exit codes: stage1=$rc1 stage2=$rc2 stage3=$rc3 stage4(playwright)=$rc4 =="
+exit ($rc3 + $rc4)
